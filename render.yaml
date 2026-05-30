@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: car-damage-labeler
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn car_damage_labeler_web:app
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
